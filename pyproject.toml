@@ -24,7 +24,10 @@ keywords = ["video",
 
 dependencies = [
 "pydantic==2.14.3",  # the skellycam and skellytracker pin
-"librosa==0.10.1",
+"librosa==0.10.1",  # imports pkg_resources, which setuptools 82 removed, so setuptools==75.8.0 stays pinned while librosa is 0.10.1
+# librosa pulls in numba; numba 0.68.1 refuses numpy above 2.5, so a numpy 2.6 bump needs a newer numba
+# the repo only calls librosa.load(path, sr=None) on ffmpeg-made WAV files (a soundfile read plus float32 and mono mixdown);
+# a direct soundfile read would drop librosa, audioread and the setuptools pin (owner decision 2026-11-19: not now)
 "audioread>=3.1.0",  # librosa 0.10.1 loads audio through it; older releases import the aifc module Python 3.13 removed
 "numpy==2.5.5",  # the skellycam and skellytracker pin
 "scipy==1.18.1",  # the skellycam and skellytracker pin
@@ -32,7 +35,7 @@ dependencies = [
 "deffcode==0.2.6",
 "toml==0.10.2",
 "matplotlib>=3.8.2,<4",
-"setuptools==75.8.0"
+"setuptools==75.8.0"  # librosa 0.10.1 needs pkg_resources (see librosa)
 ]
 
 requires-python = "==3.13.18"  # the skellytracker, skellycam, skellyforge and freemocap pin
