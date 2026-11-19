@@ -1207,6 +1207,7 @@ wheels = [
 name = "skelly-synchronize"
 source = { editable = "." }
 dependencies = [
+    { name = "audioread" },
     { name = "deffcode" },
     { name = "librosa" },
     { name = "matplotlib" },
@@ -1242,6 +1243,7 @@ packaging = [
 
 [package.metadata]
 requires-dist = [
+    { name = "audioread", specifier = ">=3.1.0" },
     { name = "black", marker = "extra == 'dev'" },
     { name = "bumpver", marker = "extra == 'dev'" },
     { name = "deffcode", specifier = "==0.2.6" },

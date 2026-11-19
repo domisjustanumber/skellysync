@@ -25,6 +25,7 @@ keywords = ["video",
 dependencies = [
 "pydantic==2.14.3",  # the skellycam and skellytracker pin
 "librosa==0.10.1",
+"audioread>=3.1.0",  # librosa 0.10.1 loads audio through it; older releases import the aifc module Python 3.13 removed
 "numpy==2.5.5",  # the skellycam and skellytracker pin
 "scipy==1.18.1",  # the skellycam and skellytracker pin
 "opencv-contrib-python==5.1.0.95",  # the skellycam and skellytracker pin
