@@ -25,9 +25,9 @@ keywords = ["video",
 dependencies = [
 "pydantic==2.14.3",  # the skellycam and skellytracker pin
 "librosa==0.10.1",
-"numpy>=1.26.2,<3",
+"numpy==2.5.5",  # the skellycam and skellytracker pin
 "scipy==1.18.1",  # the skellycam and skellytracker pin
-"opencv-contrib-python>=4.8",
+"opencv-contrib-python==5.1.0.95",  # the skellycam and skellytracker pin
 "deffcode==0.2.6",
 "toml==0.10.2",
 "matplotlib>=3.8.2,<4",
