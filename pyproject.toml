@@ -23,10 +23,10 @@ keywords = ["video",
             "freemocap"]
 
 dependencies = [
-"pydantic>=2.0",
+"pydantic==2.14.3",  # the skellycam and skellytracker pin
 "librosa==0.10.1",
 "numpy>=1.26.2,<3",
-"scipy>=1.11.4,<2",
+"scipy==1.18.1",  # the skellycam and skellytracker pin
 "opencv-contrib-python>=4.8",
 "deffcode==0.2.6",
 "toml==0.10.2",
@@ -34,17 +34,17 @@ dependencies = [
 "setuptools==75.8.0"
 ]
 
-requires-python = ">=3.10,<3.13"
+requires-python = "==3.13.18"  # the skellytracker, skellycam, skellyforge and freemocap pin
 
 dynamic = ["version"]
 
 [project.optional-dependencies]
 api = [
-    "fastapi>=0.110,<1",
-    "uvicorn[standard]>=0.30,<1",
+    "fastapi==0.163.2",  # the skellycam pin
+    "uvicorn[standard]==0.54.0",  # the skellycam pin
 ]
 packaging = [
-    "pyinstaller>=6,<7",
+    "pyinstaller==6.22.3",  # the skellytracker pin
 ]
 dev = [
     "pytest",
